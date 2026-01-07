@@ -1,23 +1,475 @@
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Crypto.com CSS Variables for reference */
+:root {
+  --bg-app: #080d1b;
+  --bg-surface-app: #0B1426;
+  --bg-surface-primary: #1F283C;
+  --bg-surface-secondary: #151D32;
+  --bg-surface-emphasis: #323C52;
+  --common-primary: #1199FA;
+  --common-success: #00A68C;
+  --common-danger: #E0485C;
+  --common-pending: #F5B700;
+  --content-primary: #FFFFFF;
+  --content-secondary: #A0A9BE;
+  --content-tertiary: #7B849B;
+  --content-success-bold: #5DD1BF;
+  --content-danger-bold: #ED7685;
+  --border-surface-default: rgba(255, 255, 255, 0.1);
+  --border-surface-emphasis: rgba(255, 255, 255, 0.2);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Base styles */
+@layer base {
+  html {
+    @apply scroll-smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-dark-900 text-text-primary font-sans antialiased;
+    background-color: #0B1426;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(17, 153, 250, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 0%, rgba(194, 136, 249, 0.08), transparent);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accent-blue/30 text-white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #151D32;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #323C52;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #565F76;
+  }
+
+  /* Input focus styles */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none;
+    box-shadow: 0 0 0 2px rgba(17, 153, 250, 0.3);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
 }
 
-* {
-  box-sizing: border-box;
+/* Component styles */
+@layer components {
+  /* Glass card effect - Crypto.com style */
+  .glass-card {
+    background-color: rgba(31, 40, 60, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(17, 153, 250, 0.3);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    background-color: rgba(50, 60, 82, 0.9);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(90deg, #1199FA, #15aabf, #C288F9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-success {
+    background: linear-gradient(90deg, #5DD1BF, #00A68C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-danger {
+    background: linear-gradient(90deg, #ED7685, #E0485C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Button styles - Crypto.com style */
+  .btn-primary {
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-200 active:scale-95;
+    background-color: #1199FA;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #0577DA;
+    box-shadow: 0 0 20px rgba(17, 153, 250, 0.3);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-200;
+    background-color: rgba(17, 153, 250, 0.2);
+    color: #1199FA;
+    border: 1px solid rgba(17, 153, 250, 0.3);
+  }
+
+  .btn-secondary:hover {
+    background-color: rgba(17, 153, 250, 0.3);
+    border-color: #1199FA;
+  }
+
+  .btn-success {
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-200 active:scale-95;
+    background-color: #00A68C;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background-color: #017361;
+    box-shadow: 0 0 20px rgba(0, 166, 140, 0.3);
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-200 active:scale-95;
+    background-color: #E0485C;
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background-color: #A22636;
+    box-shadow: 0 0 20px rgba(224, 72, 92, 0.3);
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 font-medium rounded-lg transition-all duration-200;
+    background-color: transparent;
+    color: #A0A9BE;
+  }
+
+  .btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #FFFFFF;
+  }
+
+  /* Pill tabs - Crypto.com style */
+  .pill-tab {
+    @apply px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer;
+  }
+
+  .pill-tab-active {
+    background-color: #1199FA;
+    color: white;
+    box-shadow: 0 0 20px rgba(17, 153, 250, 0.3);
+  }
+
+  .pill-tab-inactive {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #A0A9BE;
+  }
+
+  .pill-tab-inactive:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+  }
+
+  /* Input styles - Crypto.com style */
+  .input-dark {
+    @apply w-full px-4 py-3 rounded-xl transition-all duration-200;
+    background-color: #1F283C;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+  }
+
+  .input-dark::placeholder {
+    color: #7B849B;
+  }
+
+  .input-dark:focus {
+    border-color: rgba(17, 153, 250, 0.5);
+    box-shadow: 0 0 0 2px rgba(17, 153, 250, 0.2);
+  }
+
+  /* Card container */
+  .card-container {
+    background-color: rgba(31, 40, 60, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  /* Stats card */
+  .stats-card {
+    @apply flex flex-col space-y-1;
+  }
+
+  .stats-label {
+    font-size: 12px;
+    color: #7B849B;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .stats-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  /* Table styles */
+  .table-header {
+    font-size: 12px;
+    font-weight: 500;
+    color: #7B849B;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+  }
+
+  .table-cell {
+    padding: 16px;
+    color: #FFFFFF;
+  }
+
+  .table-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 150ms;
+  }
+
+  .table-row:hover {
+    background-color: rgba(50, 60, 82, 0.5);
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    background-color: rgba(0, 166, 140, 0.2);
+    color: #5DD1BF;
+  }
+
+  .badge-danger {
+    background-color: rgba(224, 72, 92, 0.2);
+    color: #ED7685;
+  }
+
+  .badge-warning {
+    background-color: rgba(245, 183, 0, 0.2);
+    color: #FFE591;
+  }
+
+  .badge-neutral {
+    background-color: #323C52;
+    color: #A0A9BE;
+  }
+
+  /* Price change styles */
+  .price-up {
+    color: #5DD1BF;
+  }
+
+  .price-down {
+    color: #ED7685;
+  }
+
+  /* Glow effects */
+  .glow-effect {
+    @apply relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(17, 153, 250, 0.2), rgba(194, 136, 249, 0.1));
+    filter: blur(20px);
+    z-index: -1;
+  }
+
+  .glow-effect:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Divider */
+  .divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Navigation link */
+  .nav-link {
+    color: #A0A9BE;
+    font-weight: 500;
+    transition: color 200ms;
+  }
+
+  .nav-link:hover {
+    color: #FFFFFF;
+  }
+
+  .nav-link-active {
+    color: #FFFFFF;
+  }
+
+  /* Category card - Crypto.com style */
+  .category-card {
+    @apply glass-card p-5 min-w-[220px] flex-1;
+    background-image: linear-gradient(135deg, rgba(17, 153, 250, 0.08) 0%, rgba(194, 136, 249, 0.04) 100%);
+  }
+
+  /* Trend indicator */
+  .trend-item {
+    @apply flex items-center justify-between py-2.5;
+  }
+
+  .trend-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #323C52;
+  }
 }
 
+/* Utility classes */
+@layer utilities {
+  /* Text balance for better readability */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Gradient borders */
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl p-[1px];
+    background: linear-gradient(135deg, rgba(17, 153, 250, 0.5), rgba(194, 136, 249, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Responsive container */
+  .container-app {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Chart container dark theme */
+.js-plotly-plot .plotly .modebar {
+  background: rgba(31, 40, 60, 0.8) !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn path {
+  fill: #A0A9BE !important;
+}
+
+.js-plotly-plot .plotly .modebar-btn:hover path {
+  fill: #FFFFFF !important;
+}
+
+/* Fix for responsive width */
 @media (min-width: 640px) {
   .w-fixed {
-      flex: 0 1 230px;
-      min-width: 230px;
+    flex: 0 1 230px;
+    min-width: 230px;
   }
 }

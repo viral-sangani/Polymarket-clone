@@ -1,80 +1,117 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import React from "react";
+import React, { useState } from "react";
 import { useData } from "../contexts/DataContext";
 
 function Navbar() {
   const router = useRouter();
   const { account, loadWeb3 } = useData();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Markets", href: "/" },
+    { name: "Trade", href: "/trade" },
+    { name: "Portfolio", href: "/portfolio" },
+    { name: "Learn", href: "/learn" },
+  ];
 
   return (
-    <>
-      <nav className="w-full h-16 mt-auto max-w-5xl">
-        <div className="flex flex-row justify-between items-center h-full">
+    <nav className="sticky top-0 z-50 bg-[#0B1426] border-b border-[#1F283C]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-14">
+          {/* Logo */}
           <Link href="/" passHref>
-            <span className="font-semibold text-xl cursor-pointer">
-              Polymarket
-            </span>
+            <div className="flex items-center space-x-2 cursor-pointer">
+              <div className="w-8 h-8 rounded-lg bg-[#1199FA] flex items-center justify-center">
+                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <span className="text-white font-bold text-lg hidden sm:block">PredictX</span>
+            </div>
           </Link>
-          {!router.asPath.includes("/market") &&
-            !router.asPath.includes("/admin") && (
-              <div className="flex flex-row items-center justify-center h-full">
-                <TabButton
-                  title="Market"
-                  isActive={router.asPath === "/"}
-                  url={"/"}
-                />
-                <TabButton
-                  title="Portfolio"
-                  isActive={router.asPath === "/portfolio"}
-                  url={"/portfolio"}
-                />
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-1">
+            {navLinks.map((link) => (
+              <Link key={link.name} href={link.href} passHref>
+                <span
+                  className={`px-4 py-2 text-sm font-medium cursor-pointer transition-colors ${
+                    router.asPath === link.href
+                      ? "text-white"
+                      : "text-[#7B849B] hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Right Section */}
+          <div className="flex items-center space-x-3">
+            {/* Search */}
+            <button className="p-2 text-[#7B849B] hover:text-white transition-colors">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
+
+            {/* Wallet Button */}
+            {account ? (
+              <button className="flex items-center space-x-2 px-4 py-2 bg-[#1F283C] text-white text-sm font-medium rounded-lg">
+                <span className="w-2 h-2 bg-[#00A68C] rounded-full"></span>
+                <span>{account.slice(0, 6)}...{account.slice(-4)}</span>
+              </button>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={() => loadWeb3()}
+                  className="px-4 py-2 text-sm font-medium text-white hover:text-[#1199FA] transition-colors"
+                >
+                  Log In
+                </button>
+                <button
+                  onClick={() => loadWeb3()}
+                  className="px-4 py-2 bg-[#1199FA] hover:bg-[#0577DA] text-white text-sm font-medium rounded-lg transition-colors"
+                >
+                  Sign Up
+                </button>
               </div>
             )}
-          {account ? (
-            <div className="bg-green-500 px-6 py-2 rounded-md cursor-pointer">
-              <span className="text-lg text-white">
-                {account.substr(0, 10)}...
-              </span>
-            </div>
-          ) : (
-            <div
-              className="bg-green-500 px-6 py-2 rounded-md cursor-pointer"
-              onClick={() => {
-                loadWeb3();
-              }}
+
+            {/* Mobile Menu */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-[#7B849B] hover:text-white"
             >
-              <span className="text-lg text-white">Connect</span>
-            </div>
-          )}
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+              </svg>
+            </button>
+          </div>
         </div>
-      </nav>
-    </>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#0B1426] border-t border-[#1F283C] py-2">
+          {navLinks.map((link) => (
+            <Link key={link.name} href={link.href} passHref>
+              <div
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-6 py-3 cursor-pointer ${
+                  router.asPath === link.href ? "text-white" : "text-[#7B849B]"
+                }`}
+              >
+                {link.name}
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+    </nav>
   );
 }
 
 export default Navbar;
-
-const TabButton = ({
-  title,
-  isActive,
-  url,
-}: {
-  title: string;
-  isActive: boolean;
-  url: string;
-}) => {
-  return (
-    <Link href={url} passHref>
-      <div
-        className={`h-full px-4 flex items-center border-b-2 font-semibold hover:border-blue-700 hover:text-blue-700 cursor-pointer ${
-          isActive
-            ? "border-blue-700 text-blue-700 text-lg font-semibold"
-            : "border-white text-gray-400 text-lg"
-        }`}
-      >
-        <span>{title}</span>
-      </div>
-    </Link>
-  );
-};
